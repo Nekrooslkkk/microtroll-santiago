@@ -1,0 +1,14 @@
+# fuentes crudas (se bajan con scripts/bajar_fuentes.sh)
+datos-crudos/
+*.osm.pbf
+*.zip
+
+# mapa base sin empaquetar (la app usa docs/data/mapa-*.txt)
+docs/data/santiago.pmtiles
+
+# pruebas y Python
+test/capturas/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

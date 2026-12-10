@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MicroTroll Santiago</title>
+<meta name="claude:search" content="Mapa de micros y Metro de Santiago con ruteador propio que arma rutas normales y rutas absurdamente largas a propósito: máximo de micros, vueltas larguísimas, tours de comunas y maratones de 24 horas sin bajarse. Se ve como una app de mapas clásica envuelta en ventanas de vidrio oscuro estilo Windows 7 Aero, con chips de colores por recorrido y líneas punteadas para caminar. También muestra los récords reales de la red: la ruta más larga y la que exige más transbordos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<link rel="stylesheet" href="css/aero.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bus" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4.5C5 3 7.5 2 12 2s7 1 7 2.5V17c0 .9-.5 1.6-1.2 1.9V21a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-2H9.2v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-2.1C5.5 18.6 5 17.9 5 17V4.5Zm2 2V11h10V6.5H7Zm1.5 7.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm7 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></symbol>
+  <symbol id="i-metro" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c4 0 7 .7 7 3.5v9.7c0 1.6-1.2 2.8-2.7 2.8l1.6 1.6v.4h-2.2L13.6 18h-3.2l-2.1 2h-2.2v-.4L7.7 18C6.2 18 5 16.8 5 15.2V5.5C5 2.7 8 2 12 2Zm-5 4.5V11h4.2V6.5H7Zm5.8 0V11H17V6.5h-4.2ZM8.5 13.4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm7 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></symbol>
+  <symbol id="i-tren" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-2.4 2.9L19 20v1h-2.2l-2-3H9.2l-2 3H5v-1l1.4-2.1A3 3 0 0 1 4 15V5a2 2 0 0 1 2-2Zm0 3v5h12V6H6Zm2 7.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm8 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5 0-.8.1L6 8.3V13h2V9.6l1.8-.7Z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path fill="currentColor" d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3ZM9 3 5 6.99h3V14h2V6.99h3L9 3Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 30 40"><path fill="#d93025" stroke="#8c1b13" stroke-width="1.2" d="M15 1C7.3 1 1.5 6.9 1.5 14.3 1.5 24.6 15 39 15 39s13.5-14.4 13.5-24.7C28.5 6.9 22.7 1 15 1Z"/><circle cx="15" cy="14.5" r="5" fill="#8c1b13"/></symbol>
+  <symbol id="i-dado" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm-4.5 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM7.5 15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></symbol>
+  <symbol id="i-ruta" viewBox="0 0 24 24"><path fill="currentColor" d="M19 15.2V5a3 3 0 0 0-6 0v14a1 1 0 0 1-2 0V8.8A3 3 0 1 0 9 8.8V19a3 3 0 0 0 6 0V5a1 1 0 0 1 2 0v10.2a3 3 0 1 0 2 0Z"/></symbol>
+  <symbol id="i-troll" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.5 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM6.6 14h10.8a5.6 5.6 0 0 1-3.1 3.7 1.6 1.6 0 0 1-2.4 1.3c-.5-.3-.7-.8-.7-1.2A5.7 5.7 0 0 1 6.6 14Z"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7Z"/></symbol>
+  <symbol id="i-trofeo" viewBox="0 0 24 24"><path fill="currentColor" d="M19 4h-2V3H7v1H5a2 2 0 0 0-2 2v1a4 4 0 0 0 3.6 4A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1a5 5 0 0 0 4.4-3.9A4 4 0 0 0 21 7V6a2 2 0 0 0-2-2ZM5 7V6h2v3a2 2 0 0 1-2-2Zm14 0a2 2 0 0 1-2 2V6h2v1Z"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM4.2 2.8 6.4 5 5 6.4 2.8 4.2l1.4-1.4Zm13.4 13.4 2.2 2.2-1.4 1.4-2.2-2.2 1.4-1.4ZM2.8 19.8 5 17.6 6.4 19l-2.2 2.2-1.4-1.4ZM17.6 5l2.2-2.2 1.4 1.4L19 6.4 17.6 5Z"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path fill="currentColor" d="M12.3 2a9.9 9.9 0 1 0 9.7 12.2A8 8 0 0 1 12.3 2Z"/></symbol>
+  <symbol id="i-capas" viewBox="0 0 24 24"><path fill="currentColor" d="m12 16.5-7.4-5.7L3 12l9 7 9-7-1.6-1.2-7.4 5.7ZM12 14l9-7-9-7-9 7 9 7Z"/></symbol>
+  <symbol id="i-centrar" viewBox="0 0 24 24"><path fill="currentColor" d="M5 15H3v4a2 2 0 0 0 2 2h4v-2H5v-4ZM5 5h4V3H5a2 2 0 0 0-2 2v4h2V5Zm14-2h-4v2h4v4h2V5a2 2 0 0 0-2-2Zm0 16h-4v2h4a2 2 0 0 0 2-2v-4h-2v4ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.1v13.8c0 .8.9 1.3 1.6.8l10.6-6.9a1 1 0 0 0 0-1.6L9.6 4.3C8.9 3.8 8 4.3 8 5.1Z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4h3.5v16H7V4Zm6.5 0H17v16h-3.5V4Z"/></symbol>
+  <symbol id="i-gps" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.9 3A9 9 0 0 0 13 3.1V1h-2v2.1A9 9 0 0 0 3.1 11H1v2h2.1a9 9 0 0 0 7.9 7.9V23h2v-2.1a9 9 0 0 0 7.9-7.9H23v-2h-2.1ZM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></symbol>
+  <symbol id="i-seguir" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7L12 2Z"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path fill="#fff" d="M4 4h3.2l8.6 10.6V4H19v16h-3.2L7.2 9.4V20H4V4Z"/></symbol>
+</svg>
+
+<div id="splash" class="aurora">
+  <svg class="cintas" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#5fd0ff" stop-opacity="0"/><stop offset=".5" stop-color="#8fe3ff" stop-opacity=".55"/><stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#2a8cff" stop-opacity="0"/><stop offset=".6" stop-color="#3fa0ff" stop-opacity=".45"/><stop offset="1" stop-color="#2a8cff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M-100 620 C 300 420, 700 760, 1100 520 S 1600 380, 1750 460" fill="none" stroke="url(#g1)" stroke-width="90" opacity=".35"/>
+    <path d="M-100 660 C 320 470, 720 800, 1120 560 S 1600 420, 1750 500" fill="none" stroke="url(#g1)" stroke-width="3"/>
+    <path d="M-100 700 C 360 520, 760 830, 1150 600 S 1600 470, 1750 540" fill="none" stroke="url(#g2)" stroke-width="2"/>
+    <path d="M-100 300 C 400 120, 900 420, 1700 160" fill="none" stroke="url(#g2)" stroke-width="140" opacity=".18"/>
+    <path d="M-100 330 C 420 160, 920 450, 1700 190" fill="none" stroke="url(#g1)" stroke-width="2"/>
+  </svg>
+  <div class="ventana">
+    <div class="titulo"><svg class="ico"><use href="#i-bus"/></svg><b>MicroTroll</b></div>
+    <div class="marca">
+      <h1>MicroTroll Santiago</h1>
+      <div class="ed">Edición Nekrodeinas 2027</div>
+    </div>
+    <div class="estado">
+      <div class="prog"><i id="sp-barra"></i></div>
+      <p><span id="sp-txt">Conectando con la Red…</span><span id="sp-num"></span></p>
+    </div>
+  </div>
+</div>
+
+<div id="mapa" role="region" aria-label="Mapa de Santiago"></div>
+
+<section id="panel" class="ventana" aria-label="Rutas">
+  <div class="titulo">
+    <svg class="ico"><use href="#i-ruta"/></svg>
+    <b>MicroTroll · rutas en micro y Metro</b>
+    <div class="capt">
+      <button id="b-min" title="Minimizar" aria-label="Minimizar panel"><svg viewBox="0 0 10 10"><rect x="1" y="6" width="8" height="2" fill="#fff"/></svg></button>
+      <button id="b-max" title="Centrar ruta" aria-label="Centrar ruta en el mapa"><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.5"/></svg></button>
+      <button class="x" id="b-x" title="Borrar ruta" aria-label="Borrar ruta"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="1.8"/></svg></button>
+    </div>
+  </div>
+  <div class="interior">
+    <div class="buscador">
+      <span class="pt" aria-hidden="true"></span>
+      <input id="q-a" class="campo" autocomplete="off" placeholder="Desde: dirección, paradero o estación" aria-label="Origen">
+      <button id="swap" class="btn" title="Invertir" aria-label="Invertir origen y destino"><svg><use href="#i-swap"/></svg></button>
+      <svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg>
+      <input id="q-b" class="campo" autocomplete="off" placeholder="Hasta: dirección, paradero o estación" aria-label="Destino">
+      <ul id="sug" class="sug ventana" hidden role="listbox"></ul>
+    </div>
+    <div class="cuando">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-reloj"/></svg>
+      <label for="hora">Salir a las</label>
+      <input id="hora" type="time" value="10:00">
+      <span>· día hábil</span>
+    </div>
+
+    <div class="pestanas" role="tablist">
+      <button role="tab" id="t-normal" aria-selected="false"><svg><use href="#i-ruta"/></svg>Normal</button>
+      <button role="tab" id="t-troll" aria-selected="true"><svg><use href="#i-troll"/></svg>Troll</button>
+      <button role="tab" id="t-maraton" aria-selected="false"><svg><use href="#i-reloj"/></svg>24 h</button>
+      <button role="tab" id="t-records" aria-selected="false"><svg><use href="#i-trofeo"/></svg>Récords</button>
+    </div>
+
+    <div class="ctrl" id="c-normal" hidden>
+      <p class="nota">La ruta más rápida, como la daría cualquier app de mapas. Sirve para medir cuánto te estás trolleando.</p>
+      <button class="btn azul" id="go-normal"><svg><use href="#i-ruta"/></svg>Buscar ruta</button>
+    </div>
+
+    <div class="ctrl" id="c-troll">
+      <label class="lbl" for="presu">Tiempo que quieres perder <output id="presu-v">1 h</output></label>
+      <input id="presu" type="range" min="30" max="300" step="15" value="60">
+      <div class="segm" id="estilos">
+        <button data-e="micros" aria-pressed="false"><b>Más micros</b>subir y bajar sin parar</button>
+        <button data-e="km" aria-pressed="false"><b>Vuelta larga</b>la mayor cantidad de km</button>
+        <button data-e="comunas" aria-pressed="false"><b>Tour de comunas</b>pasar por todas las posibles</button>
+        <button data-e="caos" aria-pressed="true"><b>Caos total</b>Metro, micros y comunas</button>
+      </div>
+      <div class="fila">
+        <button class="btn azul" id="go-troll"><svg><use href="#i-troll"/></svg>Armar ruta brígida</button>
+        <button class="btn" id="otra-troll" title="Otra ruta distinta"><svg><use href="#i-dado"/></svg>Otra</button>
+      </div>
+    </div>
+
+    <div class="ctrl" id="c-maraton" hidden>
+      <label class="lbl" for="horas">Horas arriba de micros y Metro <output id="horas-v">24 h</output></label>
+      <input id="horas" type="range" min="2" max="24" step="1" value="24">
+      <label class="chk"><input type="checkbox" id="volver" checked> Terminar en el destino</label>
+      <div class="segm" id="estilos-m">
+        <button data-e="km" aria-pressed="true"><b>Kilómetros</b>viajes largos</button>
+        <button data-e="micros" aria-pressed="false"><b>Micros</b>la mayor cantidad</button>
+      </div>
+      <p class="nota">De noche el Metro cierra y quedan los nocturnos: la ruta espera en el paradero si no pasa nada.</p>
+      <div class="fila">
+        <button class="btn azul" id="go-maraton"><svg><use href="#i-reloj"/></svg>Empezar maratón</button>
+        <button class="btn" id="otra-maraton"><svg><use href="#i-dado"/></svg>Otra</button>
+      </div>
+    </div>
+
+    <div class="ctrl" id="c-records" hidden>
+      <p class="nota">Rutas reales, sin trolleo: el camino más rápido posible y aun así eterno.</p>
+      <button class="btn" id="go-lejos"><svg><use href="#i-trofeo"/></svg>Lo más lejos desde mi origen</button>
+    </div>
+
+    <div id="res"></div>
+  </div>
+</section>
+
+<div id="ctx" class="ventana" hidden>
+  <div class="titulo"><b>Este punto</b></div>
+  <div class="dir" id="ctx-dir"></div>
+  <div class="fila">
+    <button class="btn" id="ctx-a">Desde aquí</button>
+    <button class="btn azul" id="ctx-b">Hasta aquí</button>
+  </div>
+</div>
+
+<div id="inicio" class="ventana" hidden>
+  <div class="titulo"><svg class="ico"><use href="#i-logo"/></svg><b>MicroTroll · Edición Nekrodeinas 2027</b></div>
+  <div class="interior">
+    <h4>Cómo se usa</h4>
+    <p>Escribe un origen y un destino, o toca el mapa y elige «Desde aquí» o «Hasta aquí». En Troll eliges cuánto tiempo perder; el motor busca cientos de combinaciones y se queda con la más absurda que igual te deja en tu destino.</p>
+    <h4>De dónde salen los datos</h4>
+    <p id="fuente-red">Recorridos, paraderos y frecuencias: GTFS de la Red Metropolitana de Movilidad (DTPM).</p>
+    <p>Mapa y calles: © colaboradores de OpenStreetMap (ODbL), teselas de Protomaps, extracto de calles de BBBike. Comunas: límites de la BCN vía chile-geojson.</p>
+    <p>Caminatas por calles y veredas reales de OpenStreetMap: nada de cruzar autopistas, ríos sin puente ni condominios ajenos (del tuyo sí puedes salir).</p>
+    <p>Los tiempos son estimados: espera = medio intervalo (tope 20 min), velocidad según la hora. Pasajes: hasta 2 transbordos en 120 minutos sin repetir servicio, según la regla de la tarifa integrada.</p>
+    <p>El botón ▶ sobre el mapa recorre el viaje: la micro avanza paradero por paradero a la velocidad que elijas.</p>
+    <h4>Aviso</h4>
+    <p>Proyecto de fans sin fines de lucro. No está afiliado a la Red, al Metro ni a ninguna app de mapas.</p>
+  </div>
+</div>
+
+<div id="aviso" class="ventana" hidden></div>
+
+<div id="play" class="ventana" hidden role="group" aria-label="Recorrido del viaje">
+  <button id="pl-btn" aria-label="Reproducir el viaje" title="Reproducir (barra espaciadora)"><svg><use href="#i-play"/></svg></button>
+  <div class="pl-cuerpo">
+    <div class="pl-fila"><span id="pl-ico"></span><span id="pl-txt">Dale play para ver el viaje</span><span id="pl-hora">--:--</span></div>
+    <input type="range" id="pl-rango" min="0" max="1000" step="1" value="0" aria-label="Avance del viaje">
+  </div>
+  <button class="pl-mini" id="pl-vel" title="Velocidad de reproducción">×60</button>
+  <button class="pl-mini" id="pl-seguir" aria-pressed="true" title="La cámara te sigue" aria-label="Seguir con la cámara"><svg><use href="#i-seguir"/></svg></button>
+</div>
+
+<nav id="tareas" aria-label="Barra de tareas">
+  <button id="orbe" title="Inicio" aria-label="Menú inicio"><svg><use href="#i-logo"/></svg></button>
+  <button class="tarea" id="tk-dia" aria-pressed="true" title="Mapa de día"><svg><use href="#i-sol"/></svg><span class="tt">Día</span></button>
+  <button class="tarea" id="tk-noche" aria-pressed="false" title="Mapa de noche (Dark Aero)"><svg><use href="#i-luna"/></svg><span class="tt">Noche</span></button>
+  <button class="tarea" id="tk-red" aria-pressed="true" title="Mostrar líneas de Metro y tren"><svg><use href="#i-capas"/></svg><span class="tt">Metro</span></button>
+  <button class="tarea" id="tk-centrar" title="Centrar la ruta"><svg><use href="#i-centrar"/></svg><span class="tt">Centrar</span></button>
+  <button class="tarea" id="tk-gps" aria-pressed="false" title="Ver dónde estoy (GPS)" hidden><svg><use href="#i-gps"/></svg><span class="tt">Dónde estoy</span></button>
+  <span class="esp"></span>
+  <div id="reloj"><span id="reloj-h">--:--</span><small id="reloj-f"></small></div>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+<script src="https://unpkg.com/@protomaps/basemaps@5.7.2/dist/basemaps.js"></script>
+<script src="js/estilo.js"></script>
+<script src="js/calles.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

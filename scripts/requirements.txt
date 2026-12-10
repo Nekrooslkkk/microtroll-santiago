@@ -1,0 +1,5 @@
+# Solo para regenerar datos (la app no necesita nada de esto).
+requests>=2.31     # extraer_mapa.py: pide trozos del mapa planetario de Protomaps
+pmtiles>=3.4       # extraer_mapa.py: lee y escribe PMTiles
+shapely>=2.0       # armar_red.py: a qué comuna pertenece cada paradero
+osmium>=4.0        # armar_calles.py: lee el extracto de OpenStreetMap
