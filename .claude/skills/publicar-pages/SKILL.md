@@ -55,7 +55,7 @@ gh api -X POST repos/Nekrooslkkk/microtroll-santiago/pages -f "source[branch]=ma
 
 ```bash
 U=https://nekrooslkkk.github.io/microtroll-santiago
-curl -sL "$U/" | grep -q 'id="mapa"' && echo "OK es la app" || echo "OJO: no es la app (¿Pages en / sin index.html?)"
+curl -s "$U/" | grep -q 'id="mapa"\|url=docs/' && echo "OK abre la app" || echo "OJO: no es la app (¿README hecho página? revisa index.html y .nojekyll en la raíz)"
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$U/js/app.js")" = 200 ] || U="$U/docs"   # Pages sirviendo la raíz
 for f in "" js/app.js js/motor.js js/calles.js data/red.json data/pies.json data/calles/indice.json data/mapa.json; do
   printf "%s %s\n" "$(curl -s -o /dev/null -w '%{http_code}' "$U/$f")" "/$f"
