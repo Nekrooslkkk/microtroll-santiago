@@ -34,6 +34,8 @@ Pages publica la carpeta `docs/` de la rama `main`: cada push a `main` actualiza
 (en uno o dos minutos). Como va por https, ahí también funciona el botón de GPS en el celular.
 
 Activarlo es una vez, en Settings → Pages: *Deploy from a branch*, rama `main`, carpeta `/docs`.
+Si queda en la carpeta raíz (`/`), igual funciona: `index.html` de la raíz manda a `docs/`, y
+`.nojekyll` evita que GitHub convierta el README en la portada.
 En una cuenta gratis, GitHub Pages pide que el repo sea público. Los pasos están en
 `.claude/skills/publicar-pages/SKILL.md`.
 

@@ -2,6 +2,9 @@
 
 ## v2.1 · 10 dic 2026 · lista para GitHub Pages
 
+- Arreglo: Pages quedó sirviendo la raíz del repo y mostraba el README como página. Ahora la raíz
+  tiene `index.html` (redirige a `docs/`) y `.nojekyll`, así que funciona con `/` o con `/docs`.
+
 - La app pasa de `web/` a `docs/`: GitHub Pages la publica directo desde `main` y cada push la
   actualiza sola. `docs/.nojekyll` evita que Pages la procese con Jekyll.
 - Sin datos personales en la página pública: el origen y destino por defecto ahora son

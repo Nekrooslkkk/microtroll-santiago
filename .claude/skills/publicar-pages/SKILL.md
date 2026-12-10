@@ -15,7 +15,9 @@ GitHub la actualiza en uno o dos minutos.
 curl -s -o /dev/null -w "%{http_code}\n" https://nekrooslkkk.github.io/microtroll-santiago/
 ```
 
-- `200`: está activa. Sigue con el paso 3.
+- `200`: está activa, pero revisa que sea la app y no el README hecho página:
+  `curl -s URL | grep -c "Jekyll"` tiene que dar 0. Si da más, faltan `.nojekyll` o `index.html` en la raíz.
+  Sigue con el paso 3.
 - `404`: Pages no está activada (o se está desplegando recién; espera 2 minutos y prueba de nuevo).
   Sigue con el paso 2.
 
@@ -31,6 +33,8 @@ en este orden:
    todo el repo y su historial.
 2. https://github.com/Nekrooslkkk/microtroll-santiago/settings/pages: en *Build and deployment*,
    **Source: Deploy from a branch**, **Branch: `main`**, **carpeta `/docs`**, y **Save**.
+   Si quedó en la carpeta raíz (`/`), igual funciona: `index.html` de la raíz redirige a `docs/`.
+   Con `/docs` la dirección queda más limpia (sin `/docs/` al final).
 3. Esperar 1 o 2 minutos y volver al paso 1. El estado del despliegue se ve en
    https://github.com/Nekrooslkkk/microtroll-santiago/actions (*pages build and deployment*).
 
@@ -51,6 +55,8 @@ gh api -X POST repos/Nekrooslkkk/microtroll-santiago/pages -f "source[branch]=ma
 
 ```bash
 U=https://nekrooslkkk.github.io/microtroll-santiago
+curl -sL "$U/" | grep -q 'id="mapa"' && echo "OK es la app" || echo "OJO: no es la app (¿Pages en / sin index.html?)"
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$U/js/app.js")" = 200 ] || U="$U/docs"   # Pages sirviendo la raíz
 for f in "" js/app.js js/motor.js js/calles.js data/red.json data/pies.json data/calles/indice.json data/mapa.json; do
   printf "%s %s\n" "$(curl -s -o /dev/null -w '%{http_code}' "$U/$f")" "/$f"
 done
@@ -75,6 +81,7 @@ personal, avísale al dueño antes de publicar.
 ## Qué no hacer
 
 - No muevas la app fuera de `docs/`: Pages solo sirve la raíz o `/docs`.
-- No borres `docs/.nojekyll`: sin él, Pages pasa la carpeta por Jekyll.
+- No borres `.nojekyll` (raíz y `docs/`) ni `index.html` de la raíz: sin ellos, si Pages sirve la
+  raíz, muestra el README convertido en página en vez de la app. Ya pasó una vez.
 - No agregues un paso de build. La app es HTML + CSS + JS plano, así se mantiene sola.
 - Archivos de más de 100 MB no entran a GitHub. Los datos se parten (`mapa-*.txt`, `calles/g_*.json`).
